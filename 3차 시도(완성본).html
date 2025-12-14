@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>진로상담 챗봇 - 사비카스 진로구성이론 (초등학생용)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 40px);
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .welcome-screen {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: #f5f5f5;
+        }
+
+        .welcome-content {
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .welcome-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .welcome-content h2 {
+            font-size: 28px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .welcome-content p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .name-input-container {
+            margin: 30px 0;
+        }
+
+        #userName {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+            text-align: center;
+        }
+
+        #userName:focus {
+            border-color: #667eea;
+        }
+
+        .start-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .start-btn:active {
+            transform: translateY(0);
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bot-message {
+            justify-content: flex-start;
+        }
+
+        .user-message {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+
+        .bot-message .message-content {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-bottom-left-radius: 4px;
+        }
+
+        .user-message .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .question-options {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-btn {
+            background: #f0f0f0;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .option-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .option-btn:active {
+            transform: scale(0.98);
+        }
+
+        .input-container {
+            display: flex;
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            gap: 10px;
+        }
+
+        #userInput {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #userInput:focus {
+            border-color: #667eea;
+        }
+
+        #userInput:disabled {
+            background: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        #sendBtn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        #sendBtn:hover:not(:disabled) {
+            transform: scale(1.05);
+        }
+
+        #sendBtn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .result-container {
+            padding: 30px;
+            background: white;
+            border-top: 2px solid #667eea;
+            overflow-y: auto;
+        }
+
+        .result-container h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .result-content {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .dimension-section {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .dimension-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .score-bar {
+            background: #e0e0e0;
+            height: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 10px 0;
+            position: relative;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .score-text {
+            margin-top: 5px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .interpretation {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f0f4ff;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .overall-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .overall-summary h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .recommendations {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff9e6;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .recommendations h4 {
+            color: #ff9800;
+            margin-bottom: 10px;
+        }
+
+        .recommendations ul {
+            margin-left: 20px;
+        }
+
+        .recommendations li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .save-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .save-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .local-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .json-btn {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            color: white;
+        }
+
+        .load-btn {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .save-btn:active {
+            transform: translateY(0);
+        }
+
+        .save-message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .save-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .save-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .save-message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                height: 100vh;
+                border-radius: 0;
+            }
+            
+            header h1 {
+                font-size: 22px;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+
+            .save-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌟 나의 진로 탐색 여행 🌟</h1>
+            <p class="subtitle">초등학교 고학년을 위한 진로상담 챗봇</p>
+        </header>
+
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-content">
+                <div class="welcome-icon">🌟</div>
+                <h2>안녕하세요!</h2>
+                <p>저는 여러분의 진로를 함께 탐색해볼 친구예요.</p>
+                <p>총 10개의 간단한 질문을 통해<br>여러분의 진로 적응성을 알아보고,<br>진로 상담의 밑거름을 만들어볼게요!</p>
+                <div class="name-input-container">
+                    <input type="text" id="userName" placeholder="이름을 입력해주세요 (선택사항)" maxlength="10">
+                </div>
+                <button id="startBtn" class="start-btn">시작하기 🚀</button>
+            </div>
+        </div>
+
+        <div class="chat-container" id="chatContainer" style="display: none;">
+        </div>
+
+        <div class="input-container" id="inputContainer" style="display: none;">
+            <input type="text" id="userInput" placeholder="메시지를 입력하세요..." disabled>
+            <button id="sendBtn" disabled>전송</button>
+        </div>
+
+        <div class="result-container" id="resultContainer" style="display: none;">
+            <h2>📊 진로 적응성 평가 결과</h2>
+            <div class="result-content" id="resultContent"></div>
+            <div class="save-buttons">
+                <button id="saveLocalBtn" class="save-btn local-btn">💾 브라우저에 저장</button>
+                <button id="downloadBtn" class="save-btn download-btn">📄 텍스트 파일로 저장</button>
+                <button id="downloadJsonBtn" class="save-btn json-btn">📋 JSON 파일로 저장</button>
+                <button id="loadSavedBtn" class="save-btn load-btn">📂 저장된 결과 불러오기</button>
+            </div>
+            <div id="saveMessage" class="save-message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // 사비카스 진로구성이론 기반 진로 적응성 평가 시스템 (초등학생용)
+
+        class ElementaryCareerChatbot {
+            constructor() {
+                this.currentStep = 0;
+                this.userName = '';
+                this.responses = {
+                    concern: [],      // 관심
+                    control: [],      // 통제
+                    curiosity: [],    // 호기심
+                    confidence: []    // 자신감
+                };
+                this.scores = {
+                    concern: 0,
+                    control: 0,
+                    curiosity: 0,
+                    confidence: 0
+                };
+                
+                // 초등학생용 객관식 질문들 (서술형 질문을 기반으로 변환)
+                this.questions = [
+                    // 관심(Concern) 차원
+                    {
+                        dimension: 'concern',
+                        category: '진로상담 목적',
+                        text: '오늘 진로상담을 받는 이유는 무엇인가요?',
+                        options: [
+                            { text: '나중에 어떤 일을 해야 할지 궁금해서', score: 4 },
+                            { text: '내가 좋아하는 일이 뭔지 알고 싶어서', score: 3 },
+                            { text: '선생님이나 부모님이 하라고 해서', score: 2 },
+                            { text: '잘 모르겠어요', score: 1 }
+                        ]
+                    },
+                    {
+                        dimension: 'concern',
+                        category: '미래 비전',
+                        text: '10년 후, 20년 후 나의 모습을 상상해볼 때 어떤 기분이 드나요?',
+                        options: [
+                            { text: '기대되고 설레요', score: 4 },
+                            { text: '궁금하고 신기해요', score: 3 },
+                            { text: '별로 생각 안 해봤어요', score: 2 },
+                            { text: '걱정돼요', score: 1 }
+                        ]
+                    },
+                    {
+                        dimension: 'concern',
+                        category: '가치관',
+                        text: '인생에서 가장 중요하게 생각하는 것은 무엇인가요?',
+                        options: [
+                            { text: '내가 좋아하는 일을 하는 것', score: 4 },
+                            { text: '가족이나 친구들과 함께하는 것', score: 3 },
+                            { text: '돈을 많이 버는 것', score: 2 },
+                            { text: '잘 모르겠어요', score: 1 }
+                        ]
+                    },
+                    
+                    // 통제(Control) 차원
+                    {
+                        dimension: 'control',
+                        category: '자기 결정',
+                        text: '내가 원하는 일을 스스로 선택할 수 있다고 생각하나요?',
+                        options: [
+                            { text: '네, 충분히 할 수 있어요', score: 4 },
+                            { text: '노력하면 할 수 있을 것 같아요', score: 3 },
+                            { text: '다른 사람이 결정해줘야 할 것 같아요', score: 2 },
+                            { text: '잘 모르겠어요', score: 1 }
+                        ]
+                    },
+                    {
+                        dimension: 'control',
+                        category: '지지 체계',
+                        text: '진로를 결정하는 데 도움을 주는 사람이 있나요?',
+                        options: [
+                            { text: '네, 여러 사람이 도와줘요', score: 4 },
+                            { text: '가끔 도움을 받아요', score: 3 },
+                            { text: '거의 혼자 결정해요', score: 2 },
+                            { text: '도움을 받을 사람이 없어요', score: 1 }
+                        ]
+                    },
+                    {
+                        dimension: 'control',
+                        category: '도전과 성장',
+                        text: '어려운 일을 겪었을 때 어떻게 해결하나요?',
+                        options: [
+                            { text: '스스로 해결 방법을 찾아요', score: 4 },
+                            { text: '다른 사람에게 도움을 요청해요', score: 3 },
+                            { text: '포기하거나 미뤄요', score: 2 },
+                            { text: '잘 모르겠어요', score: 1 }
+                        ]
+                    },
+                    
+                    // 호기심(Curiosity) 차원
+                    {
+                        dimension: 'curiosity',
+                        category: '관심사',
+                        text: '평소에 가장 좋아하는 활동이나 관심 있는 것은 무엇인가요?',
+                        options: [
+                            { text: '여러 가지를 다양하게 해봐요', score: 4 },
+                            { text: '한 두 가지를 자주 해요', score: 3 },
+                            { text: '특별히 좋아하는 게 없어요', score: 2 },
+                            { text: '잘 모르겠어요', score: 1 }
+                        ]
+                    },
+                    {
+                        dimension: 'curiosity',
+                        category: '존경하는 인물',
+                        text: '좋아하거나 존경하는 사람이 있나요?',
+                        options: [
+                            { text: '네, 여러 명 있어요', score: 4 },
+                            { text: '한 명 정도 있어요', score: 3 },
+                            { text: '별로 없어요', score: 2 },
+                            { text: '없어요', score: 1 }
+                        ]
+                    },
+                    {
+                        dimension: 'curiosity',
+                        category: '생애 초기 기억',
+                        text: '어릴 때 기억에 남는 좋은 경험이 있나요?',
+                        options: [
+                            { text: '네, 여러 가지가 생각나요', score: 4 },
+                            { text: '한 두 가지 생각나요', score: 3 },
+                            { text: '별로 생각 안 나요', score: 2 },
+                            { text: '없어요', score: 1 }
+                        ]
+                    },
+                    
+                    // 자신감(Confidence) 차원
+                    {
+                        dimension: 'confidence',
+                        category: '장점',
+                        text: '자신의 장점이나 잘하는 일이 있다고 생각하나요?',
+                        options: [
+                            { text: '네, 여러 가지가 있어요', score: 4 },
+                            { text: '한 두 가지 있어요', score: 3 },
+                            { text: '별로 없어요', score: 2 },
+                            { text: '없어요', score: 1 }
+                        ]
+                    },
+                    {
+                        dimension: 'confidence',
+                        category: '좌우명',
+                        text: '좋아하는 말이나 좌우명이 있나요? (예: "할 수 있어!", "포기하지 말자" 등)',
+                        options: [
+                            { text: '네, 자주 생각하는 말이 있어요', score: 4 },
+                            { text: '가끔 생각하는 말이 있어요', score: 3 },
+                            { text: '별로 없어요', score: 2 },
+                            { text: '없어요', score: 1 }
+                        ]
+                    }
+                ];
+                
+                this.init();
+            }
+            
+            init() {
+                const startBtn = document.getElementById('startBtn');
+                const userNameInput = document.getElementById('userName');
+                
+                startBtn.addEventListener('click', () => {
+                    this.userName = userNameInput.value.trim() || '친구';
+                    this.startChat();
+                });
+                
+                userNameInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        startBtn.click();
+                    }
+                });
+            }
+            
+            startChat() {
+                const welcomeScreen = document.getElementById('welcomeScreen');
+                const chatContainer = document.getElementById('chatContainer');
+                const inputContainer = document.getElementById('inputContainer');
+                
+                welcomeScreen.style.display = 'none';
+                chatContainer.style.display = 'flex';
+                inputContainer.style.display = 'flex';
+                
+                const greeting = this.userName ? 
+                    `${this.userName}님, 안녕하세요! 😊` : 
+                    '안녕하세요! 😊';
+                
+                this.addMessage(greeting);
+                
+                setTimeout(() => {
+                    this.addMessage(`저는 여러분의 진로를 함께 탐색해볼 친구예요. 총 ${this.questions.length}개의 간단한 질문을 통해 여러분의 진로 적응성을 알아보고, 진로 상담의 밑거름을 만들어볼게요!`);
+                }, 800);
+                
+                setTimeout(() => {
+                    this.addMessage('그럼 시작해볼까요? 준비되셨으면 첫 번째 질문을 드릴게요!');
+                }, 2000);
+                
+                setTimeout(() => {
+                    this.askQuestion();
+                }, 3500);
+            }
+            
+            addMessage(text, isUser = false) {
+                const chatContainer = document.getElementById('chatContainer');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+                
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'message-content';
+                contentDiv.textContent = text;
+                
+                messageDiv.appendChild(contentDiv);
+                chatContainer.appendChild(messageDiv);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+            
+            askQuestion() {
+                if (this.currentStep >= this.questions.length) {
+                    this.showResults();
+                    return;
+                }
+                
+                const question = this.questions[this.currentStep];
+                
+                this.addMessage(`[${this.currentStep + 1}/${this.questions.length}] ${question.category}\n\n${question.text}`);
+                
+                const chatContainer = document.getElementById('chatContainer');
+                const lastMessage = chatContainer.lastElementChild;
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'question-options';
+                
+                question.options.forEach((option, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.textContent = option.text;
+                    btn.addEventListener('click', () => {
+                        this.handleAnswer(option.score, question.dimension);
+                        // 다른 버튼들 비활성화
+                        optionsDiv.querySelectorAll('.option-btn').forEach(b => {
+                            b.disabled = true;
+                            b.style.opacity = '0.5';
+                        });
+                        // 선택한 버튼 강조
+                        btn.style.background = '#667eea';
+                        btn.style.color = 'white';
+                    });
+                    optionsDiv.appendChild(btn);
+                });
+                
+                lastMessage.querySelector('.message-content').appendChild(optionsDiv);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+            
+            handleAnswer(score, dimension) {
+                this.responses[dimension].push(score);
+                this.scores[dimension] += score;
+                
+                this.currentStep++;
+                
+                // 진행 상황 메시지
+                if (this.currentStep < this.questions.length) {
+                    const encouragements = ['좋아요!', '잘하고 있어요!', '계속해볼까요?', '훌륭해요!'];
+                    const randomEncouragement = encouragements[Math.floor(Math.random() * encouragements.length)];
+                    
+                    setTimeout(() => {
+                        if (this.currentStep % 5 === 0) {
+                            this.addMessage(`${randomEncouragement} 이제 절반 이상 왔어요! 계속 화이팅! 💪`);
+                            setTimeout(() => {
+                                this.askQuestion();
+                            }, 1000);
+                        } else {
+                            this.askQuestion();
+                        }
+                    }, 800);
+                } else {
+                    setTimeout(() => {
+                        this.addMessage('모든 질문에 답해주셔서 정말 고마워요! 😊');
+                    }, 500);
+                    setTimeout(() => {
+                        this.addMessage('이제 결과를 분석하고 있어요. 잠시만 기다려주세요...');
+                    }, 1500);
+                    setTimeout(() => {
+                        this.showResults();
+                    }, 3000);
+                }
+            }
+            
+            calculateScores() {
+                // 각 차원별 최대 점수 계산
+                const maxScores = {
+                    concern: 0,
+                    control: 0,
+                    curiosity: 0,
+                    confidence: 0
+                };
+                
+                this.questions.forEach(q => {
+                    const maxOptionScore = Math.max(...q.options.map(o => o.score));
+                    maxScores[q.dimension] += maxOptionScore;
+                });
+                
+                Object.keys(this.scores).forEach(dimension => {
+                    // 백분율로 변환
+                    this.scores[dimension] = Math.round((this.scores[dimension] / maxScores[dimension]) * 100);
+                });
+            }
+            
+            getDimensionName(dimension) {
+                const names = {
+                    concern: '관심 (Concern)',
+                    control: '통제 (Control)',
+                    curiosity: '호기심 (Curiosity)',
+                    confidence: '자신감 (Confidence)'
+                };
+                return names[dimension];
+            }
+            
+            getDimensionIcon(dimension) {
+                const icons = {
+                    concern: '🔮',
+                    control: '🎯',
+                    curiosity: '🔍',
+                    confidence: '💪'
+                };
+                return icons[dimension];
+            }
+            
+            getInterpretation(dimension, score) {
+                const interpretations = {
+                    concern: {
+                        high: '미래에 대한 관심과 계획이 높습니다. 앞으로의 진로에 대해 적극적으로 생각하고 있어요. 이 관심을 유지하면서 구체적인 목표를 세워보세요.',
+                        medium: '미래에 대한 관심이 보통입니다. 가끔씩 자신의 미래에 대해 생각해보는 시간을 가져보세요. 다양한 직업에 대해 알아보는 것도 좋은 방법이에요.',
+                        low: '미래에 대한 관심이 낮습니다. 하지만 걱정하지 마세요! 천천히 자신이 좋아하는 것과 관심 있는 분야를 찾아보는 것부터 시작해볼 수 있어요.'
+                    },
+                    control: {
+                        high: '자신의 진로에 대한 통제감이 높습니다. 자신이 원하는 일을 선택하고 결정할 수 있다고 믿고 있어요. 이 자신감을 바탕으로 다양한 경험을 쌓아보세요.',
+                        medium: '자신의 진로에 대한 통제감이 보통입니다. 조금 더 자신감을 가지고 자신의 선택을 믿어보세요. 작은 결정부터 스스로 내려보는 연습을 해볼 수 있어요.',
+                        low: '자신의 진로에 대한 통제감이 낮습니다. 하지만 자신의 선택과 결정이 중요하다는 것을 기억하세요. 작은 것부터 자신이 좋아하는 것을 선택해보는 연습을 해보세요.'
+                    },
+                    curiosity: {
+                        high: '다양한 직업과 활동에 대한 호기심이 높습니다. 새로운 것을 탐색하고 알아보는 것을 좋아하네요! 이 호기심을 바탕으로 다양한 직업을 알아보고 경험해보세요.',
+                        medium: '다양한 직업과 활동에 대한 호기심이 보통입니다. 조금 더 다양한 직업에 대해 알아보는 시간을 가져보세요. 책이나 영상을 통해 다양한 직업을 탐색해볼 수 있어요.',
+                        low: '다양한 직업과 활동에 대한 호기심이 낮습니다. 하지만 걱정하지 마세요! 천천히 자신이 좋아하는 것과 관련된 직업부터 알아보는 것부터 시작해볼 수 있어요.'
+                    },
+                    confidence: {
+                        high: '진로 목표 달성에 대한 자신감이 높습니다. 자신이 원하는 일을 잘할 수 있다고 믿고 있어요. 이 자신감을 바탕으로 도전해보세요!',
+                        medium: '진로 목표 달성에 대한 자신감이 보통입니다. 조금 더 자신을 믿어보세요. 작은 성공 경험을 쌓아가면서 자신감을 키워볼 수 있어요.',
+                        low: '진로 목표 달성에 대한 자신감이 낮습니다. 하지만 자신의 가능성을 믿어보세요. 작은 목표부터 차근차근 달성해가면서 자신감을 키워볼 수 있어요.'
+                    }
+                };
+                
+                if (score >= 70) return interpretations[dimension].high;
+                if (score >= 50) return interpretations[dimension].medium;
+                return interpretations[dimension].low;
+            }
+            
+            getOverallSummary() {
+                const totalScore = Object.values(this.scores).reduce((a, b) => a + b, 0) / 4;
+                
+                let summary = '';
+                
+                if (totalScore >= 70) {
+                    summary = '전반적으로 진로 적응성이 높습니다! 미래에 대한 관심, 통제감, 호기심, 자신감이 모두 잘 발달되어 있어요. 이 기반을 바탕으로 구체적인 진로 목표를 세우고 다양한 경험을 쌓아가면서 자신만의 진로를 만들어가세요.';
+                } else if (totalScore >= 50) {
+                    summary = '진로 적응성이 보통 수준입니다. 일부 영역은 잘 발달되어 있지만, 다른 영역에서는 더 발전할 여지가 있어요. 자신이 부족하다고 느끼는 부분부터 천천히 키워가면서 균형 있게 성장해보세요.';
+                } else {
+                    summary = '진로 적응성이 아직 발달 단계에 있습니다. 하지만 걱정하지 마세요! 진로 탐색은 시간이 걸리는 과정이에요. 자신이 좋아하는 것과 관심 있는 분야를 찾아보는 것부터 시작해서, 작은 성공 경험을 쌓아가면서 점차 자신감과 관심을 키워나가세요.';
+                }
+                
+                return summary;
+            }
+            
+            getRecommendations() {
+                const recommendations = [];
+                const dimensionNames = {
+                    concern: '관심',
+                    control: '통제',
+                    curiosity: '호기심',
+                    confidence: '자신감'
+                };
+                
+                Object.keys(this.scores).forEach(dimension => {
+                    if (this.scores[dimension] < 60) {
+                        const recs = {
+                            concern: [
+                                '미래에 대한 계획을 세워보세요 (예: 일기 쓰기, 목표 설정하기)',
+                                '다양한 직업에 대해 알아보는 시간을 가져보세요',
+                                '자신이 좋아하는 것과 관련된 직업을 찾아보세요'
+                            ],
+                            control: [
+                                '작은 결정부터 스스로 내려보는 연습을 해보세요',
+                                '자신의 선택과 결정이 중요하다는 것을 기억하세요',
+                                '자신이 좋아하는 것을 선택하는 연습을 해보세요'
+                            ],
+                            curiosity: [
+                                '다양한 직업 관련 책이나 영상을 찾아보세요',
+                                '다른 사람들이 하는 일에 관심을 가져보세요',
+                                '새로운 활동이나 경험을 해볼 기회를 만들어보세요'
+                            ],
+                            confidence: [
+                                '작은 목표부터 차근차근 달성해가면서 자신감을 키워보세요',
+                                '자신의 가능성을 믿어보세요',
+                                '어려운 일도 포기하지 않고 도전해보세요'
+                            ]
+                        };
+                        
+                        recommendations.push({
+                            dimension: dimensionNames[dimension],
+                            items: recs[dimension]
+                        });
+                    }
+                });
+                
+                return recommendations;
+            }
+            
+            showResults() {
+                this.calculateScores();
+                
+                const chatContainer = document.getElementById('chatContainer');
+                const resultContainer = document.getElementById('resultContainer');
+                const resultContent = document.getElementById('resultContent');
+                const inputContainer = document.getElementById('inputContainer');
+                
+                chatContainer.style.display = 'none';
+                inputContainer.style.display = 'none';
+                resultContainer.style.display = 'block';
+                
+                let html = '';
+                
+                if (this.userName && this.userName !== '친구') {
+                    html += `<div style="text-align: center; margin-bottom: 20px; font-size: 18px; color: #667eea; font-weight: bold;">${this.userName}님의 진로 적응성 평가 결과</div>`;
+                }
+                
+                // 각 차원별 결과
+                Object.keys(this.scores).forEach(dimension => {
+                    const score = this.scores[dimension];
+                    const name = this.getDimensionName(dimension);
+                    const icon = this.getDimensionIcon(dimension);
+                    const interpretation = this.getInterpretation(dimension, score);
+                    
+                    html += `
+                        <div class="dimension-section">
+                            <div class="dimension-title">
+                                ${icon} ${name}
+                            </div>
+                            <div class="score-bar">
+                                <div class="score-fill" style="width: ${score}%">${score}%</div>
+                            </div>
+                            <div class="score-text">점수: ${score}점 / 100점</div>
+                            <div class="interpretation">${interpretation}</div>
+                        </div>
+                    `;
+                });
+                
+                // 종합 요약
+                html += `
+                    <div class="overall-summary">
+                        <h3>📋 종합 평가</h3>
+                        <p>${this.getOverallSummary()}</p>
+                    </div>
+                `;
+                
+                // 권장사항
+                const recommendations = this.getRecommendations();
+                if (recommendations.length > 0) {
+                    html += '<div class="recommendations"><h4>💡 권장사항</h4><ul>';
+                    recommendations.forEach(rec => {
+                        html += `<li><strong>${rec.dimension} 차원:</strong><ul>`;
+                        rec.items.forEach(item => {
+                            html += `<li>${item}</li>`;
+                        });
+                        html += '</ul></li>';
+                    });
+                    html += '</ul></div>';
+                }
+                
+                resultContent.innerHTML = html;
+                
+                // 자동 저장
+                this.saveToLocalStorage();
+                
+                // 저장 버튼 이벤트
+                document.getElementById('saveLocalBtn').addEventListener('click', () => {
+                    this.saveToLocalStorage();
+                    this.showMessage('브라우저에 저장되었습니다!', 'success');
+                });
+                
+                document.getElementById('downloadBtn').addEventListener('click', () => {
+                    this.downloadResults();
+                });
+                
+                document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+                    this.downloadJsonResults();
+                });
+                
+                document.getElementById('loadSavedBtn').addEventListener('click', () => {
+                    this.loadFromLocalStorage();
+                });
+            }
+            
+            showMessage(text, type = 'info') {
+                const messageDiv = document.getElementById('saveMessage');
+                messageDiv.textContent = text;
+                messageDiv.className = `save-message ${type}`;
+                messageDiv.style.display = 'block';
+                
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 3000);
+            }
+            
+            saveToLocalStorage() {
+                try {
+                    const saveData = {
+                        userName: this.userName,
+                        scores: this.scores,
+                        responses: this.responses,
+                        questions: this.questions,
+                        date: new Date().toISOString(),
+                        dateString: new Date().toLocaleString('ko-KR')
+                    };
+                    
+                    localStorage.setItem('careerAssessmentResult', JSON.stringify(saveData));
+                    return true;
+                } catch (e) {
+                    console.error('저장 실패:', e);
+                    this.showMessage('저장에 실패했습니다. 브라우저 설정을 확인해주세요.', 'error');
+                    return false;
+                }
+            }
+            
+            loadFromLocalStorage() {
+                try {
+                    const savedData = localStorage.getItem('careerAssessmentResult');
+                    if (!savedData) {
+                        this.showMessage('저장된 결과가 없습니다.', 'info');
+                        return;
+                    }
+                    
+                    const data = JSON.parse(savedData);
+                    this.userName = data.userName || '친구';
+                    this.scores = data.scores;
+                    this.responses = data.responses;
+                    
+                    this.showResults();
+                    this.showMessage(`${data.dateString}에 저장된 결과를 불러왔습니다!`, 'success');
+                } catch (e) {
+                    console.error('불러오기 실패:', e);
+                    this.showMessage('저장된 결과를 불러오는데 실패했습니다.', 'error');
+                }
+            }
+            
+            downloadResults() {
+                const dateStr = new Date().toISOString().split('T')[0];
+                let content = '진로 적응성 평가 결과지\n';
+                content += '='.repeat(50) + '\n\n';
+                if (this.userName && this.userName !== '친구') {
+                    content += `이름: ${this.userName}\n`;
+                }
+                content += `평가 일시: ${new Date().toLocaleString('ko-KR')}\n`;
+                content += `저장 일시: ${dateStr}\n\n`;
+                
+                content += '1. 차원별 평가 결과\n';
+                content += '-'.repeat(50) + '\n';
+                
+                Object.keys(this.scores).forEach(dimension => {
+                    const score = this.scores[dimension];
+                    const name = this.getDimensionName(dimension);
+                    const interpretation = this.getInterpretation(dimension, score);
+                    
+                    content += `\n${name}: ${score}점 / 100점\n`;
+                    content += `해석: ${interpretation}\n`;
+                });
+                
+                content += '\n\n2. 종합 평가\n';
+                content += '-'.repeat(50) + '\n';
+                content += this.getOverallSummary() + '\n';
+                
+                const recommendations = this.getRecommendations();
+                if (recommendations.length > 0) {
+                    content += '\n\n3. 권장사항\n';
+                    content += '-'.repeat(50) + '\n';
+                    recommendations.forEach(rec => {
+                        content += `\n${rec.dimension} 차원:\n`;
+                        rec.items.forEach(item => {
+                            content += `- ${item}\n`;
+                        });
+                    });
+                }
+                
+                content += '\n\n' + '='.repeat(50) + '\n';
+                content += '본 결과지는 사비카스의 진로구성이론을 바탕으로 작성되었습니다.\n';
+                content += '진로상담의 밑거름으로 활용하시기 바랍니다.\n';
+                
+                const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                const fileName = this.userName && this.userName !== '친구' 
+                    ? `진로적응성평가_${this.userName}_${dateStr}.txt`
+                    : `진로적응성평가_${dateStr}.txt`;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                this.showMessage('텍스트 파일로 저장되었습니다!', 'success');
+            }
+            
+            downloadJsonResults() {
+                const dateStr = new Date().toISOString().split('T')[0];
+                const data = {
+                    userName: this.userName,
+                    date: new Date().toLocaleString('ko-KR'),
+                    saveDate: dateStr,
+                    scores: this.scores,
+                    responses: this.responses,
+                    interpretations: {}
+                };
+                
+                Object.keys(this.scores).forEach(dimension => {
+                    data.interpretations[dimension] = {
+                        name: this.getDimensionName(dimension),
+                        score: this.scores[dimension],
+                        interpretation: this.getInterpretation(dimension, this.scores[dimension])
+                    };
+                });
+                
+                data.overallSummary = this.getOverallSummary();
+                data.recommendations = this.getRecommendations();
+                
+                const jsonContent = JSON.stringify(data, null, 2);
+                const blob = new Blob([jsonContent], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                const fileName = this.userName && this.userName !== '친구' 
+                    ? `진로적응성평가_${this.userName}_${dateStr}.json`
+                    : `진로적응성평가_${dateStr}.json`;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                this.showMessage('JSON 파일로 저장되었습니다!', 'success');
+            }
+        }
+
+        // 챗봇 초기화
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatbot = new ElementaryCareerChatbot();
+            
+            // 페이지 로드 시 저장된 결과가 있는지 확인
+            const savedData = localStorage.getItem('careerAssessmentResult');
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    const loadConfirm = confirm(`${data.userName || '친구'}님의 ${data.dateString}에 저장된 결과가 있습니다.\n불러오시겠습니까?`);
+                    if (loadConfirm) {
+                        chatbot.loadFromLocalStorage();
+                    }
+                } catch (e) {
+                    console.error('저장된 데이터 확인 실패:', e);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
